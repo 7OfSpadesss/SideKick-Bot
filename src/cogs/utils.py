@@ -14,11 +14,11 @@ class Utils(commands.Cog):
         self.bot = bot
         
     @app_commands.command(name="timestamp", description="Converts timestamps into discord timestamp code")
-    async def timestamp(self, ctx: discord.Interaction,msgf: str, style: Literal["t", "T", "d", "D", "f", "F", "R"]):
+    async def timestamp(self, ctx: discord.Interaction, style: Literal["t", "T", "d", "D", "f", "F", "R"]):
         now =  datetime.now(UTC)
         stamp = discord.utils.format_dt(now, style=style)
         
-        msg = f'{msgf} **{stamp}**'
+        msg = f'**{stamp}**'
         await ctx.response.send_message(msg)
         
     @app_commands.command(name="base64", description="Encodes or decodes base64")
