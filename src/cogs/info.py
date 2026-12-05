@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
 
 import discord
+import psutil
 from discord import app_commands
 from discord.ext import commands
 
@@ -52,6 +53,17 @@ class DiscordTools(commands.Cog):
         
         await ctx.response.send_message(embed = embed)
         
+    @app_commands.command(name="stats", description="Shows bot statistics")
+    async def stats(self, ctx: discord.Interaction):
+        cpu_header = psutil.cpu_percent(interval=0) # async cpu blocking call to retrive cpu info
+        ram_header = psutil.virtual_memory()
+        
+        embed = discord.Embed(title="Bot Stats", color=discord.Color.random())
+        
+        embed.add_field(name="CPU Usage", value=f"{cpu_header}%")
+        embed.add_field(name="RAM Usage", value=f"{ram_header.percent}%")
+        
+        await ctx.response.send_message(embed= embed)
         
         
 async def setup(bot: commands.Bot):
