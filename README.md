@@ -24,6 +24,8 @@ The bot is user install only, so you don't need to add it to every server. Insta
 ## Commands
 - `/ping` - gives the bot latency and uptime
 - `/info [user]` - provides information about user (id, bot, creation date)
+- `/avatar [user]` - shows the avatar of a user
+- `/stats` - shows the bot cpu and ram usage
 - `/zalgo <text> <intensity>` - makes text look glitchy and cursed (intensity 1-10)
 - `/toss` - tosses a coin
 - `/roll` - rolls a dice
