@@ -65,6 +65,11 @@ class DiscordTools(commands.Cog):
         
         await ctx.response.send_message(embed= embed)
         
+    @app_commands.command(name="avatar", description="Shows the avator of the user")
+    async def avatar(self,ctx: discord.Interaction, user: discord.Member | discord.User | None):
+        user = user or ctx.user
+        
+        await ctx.response.send_message(user.avatar)
         
 async def setup(bot: commands.Bot):
     await bot.add_cog(DiscordTools(bot))
