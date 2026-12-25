@@ -27,7 +27,7 @@ class DiscordTools(commands.Cog):
         await ctx.response.send_message(msg)
         
     @app_commands.command(name="info", description="Provides information about user")
-    async def info(self, ctx: discord.Interaction, user: discord.Member):
+    async def info(self, ctx: discord.Interaction, user: discord.Member | discord.User | None = None):
         user = user or ctx.user
         
         embed = discord.Embed(title=user.display_name, color=discord.Colour.random())
@@ -66,7 +66,7 @@ class DiscordTools(commands.Cog):
         await ctx.response.send_message(embed= embed)
         
     @app_commands.command(name="avatar", description="Shows the avatar of the user")
-    async def avatar(self,ctx: discord.Interaction, user: discord.Member):
+    async def avatar(self, ctx: discord.Interaction, user: discord.Member | discord.User | None = None):
         user = user or ctx.user
         
         await ctx.response.send_message(user.display_avatar.url)
